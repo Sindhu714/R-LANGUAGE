@@ -1,0 +1,682 @@
+# R-LANGUAGE
+mc<-"Ironman"            #scope
+marvel<-function(){
+  mc<-"spiderman"
+  paste("strongest character is",mc)
+}
+marvel()
+print(mc)
+--------------------------------------------------------------------------------
+marvel<-function(){        #global scope
+  mc<-"spiderman"
+  paste("strongest character is",mc)
+}
+marvel()
+print(mc)
+--------------------------------------------------------------------------------
+name<-c("hema","sindhu","kowsi")     #data structure
+name[1:2]
+marks<-c(45,68,79,80)
+marks>50
+marks[marks>50]
+marks+5
+--------------------------------------------------------------------------------
+c(10,20,30,40)+c(1,2)       #recycling
+c(1,"2",3)
+c(1,2,3.70)
+class(marks)       #outer behaviour
+typeof(marks)      #inner behaviour
+--------------------------------------------------------------------------------
+marvel<-c("ironman","captain america","blackk","bluee","pinkk","yeellow","greenn")
+"bluee"%in% marvel     #to find the element is present or not
+marvel[nchar(marvel)>6]
+marvel[nchar(marvel)<5]
+--------------------------------------------------------------------------------
+student<-list(          #list
+  name="sindhu",
+  marks=c(99,89,99),
+  passed=TRUE
+)
+student$name          #for access
+student[["name"]]      #for access
+student[[1]]            #for access
+student[2]
+student$marks[2]
+student$name<-"kowsalya"
+student$name
+student$rollno<-27          #to add variable
+student$rollno               
+lapply(student,length)          #to find length 
+student$passed<-NULL        #to remove variable array
+student
+--------------------------------------------------------------------------------
+
+m<-matrix(c(1,2,3,4,5,6),nrow=3)            #matrix
+m
+m[1,2]
+m[,2]
+m[2,]
+dim(m)
+nrow(m)
+ncol(m)
+m*2
+
+m<-matrix(c(1,2,3,4,5,6),nrow=3)          #matrix multiplication
+m
+m1<-matrix(c(1,2,4,6,7,3),nrow=3)
+m1
+m*m1
+t(m)                                  #transpose
+v<-c(5,6)
+m*v
+--------------------------------------------------------------------------------
+df<-data.frame(                  #data frame
+  name=c("sindhu","hema","kowsi"),
+  cgpa=c(9.99,9.87,9.88),
+  attendance=c(75,85,95)
+)
+df$name[1]
+df["cgpa"]
+df[1,]
+df[,2]
+df$rollno<-c(15,27,38)              #adding
+df$rollno
+df$attendance[2]<-87
+df[3,]<-NA                   #deleting
+df$cgpa[1:2]<-c(8.1,8.2)                    #change values
+df
+--------------------------------------------------------------------------------
+x<-c(1,2,3,4,5)                        #data visualization
+y1<-c(6,7,8,6,5)
+y2<-c(4,6,8,3,2)
+plot(x,y1,
+     main="sample graph",
+     xlab="x axis value",
+     ylab="y axis value",
+     type="b",                #lint type(p:point,l:line,b:both)
+     col="brown",            #line colour
+     cex=1.5,                #point width
+     pch=7,                 #shape of point(1 to 19)
+     lwd=6,                 #line width
+     lty=2,                  #line type(1:solid,2:dash,3:dotted)
+     xlim=c(0,6),
+     ylim=c(0,11)
+     )
+grid()
+legend(
+  "bottomleft",
+  legend=c("x value","y value"),
+  col=c("blue","red"),
+  pch=c(14,7),
+  lty=1,
+
+)
+lines(x,y2,
+      type="b",                #lint type(p:point,l:line,b:both)
+      col="purple",            #line colour
+      cex=1.5,                #point width
+      pch=7,                 #shape of point(1 to 19)
+      lwd=6,                 #line width
+      lty=1,                  #line type(1:solid,2:dash,3:dotted)
+      xlim=c(0,6),
+      ylim=c(0,11)
+      
+      )
+--------------------------------------------------------------------------------
+x<-c(1,2,3,4,5,6,7)
+y1<-c(40,55,50,55,60,90,100)
+y2<-c(30,35,40,42,50,70,80)
+y3<-c(20,25,30,35,45,65,75)
+plot(x,y1,
+     main="OTT Day Wise Usage",
+     xlab="Days",
+     ylab="Usage in min",
+     type="b",                #lint type(p:point,l:line,b:both)
+     col="red",            #line colour
+     cex=1.5,                #point width
+     pch=7,                 #shape of point(1 to 19)
+     lwd=4,                 #line width
+     lty=2,                  #line type(1:solid,2:dash,3:dotted)
+     xlim=c(0,7),
+     ylim=c(0,100)
+)
+grid()
+legend(
+  "topleft",
+  legend=c("netflix","prime","hotstar"),
+  col=c("red","blue","green"),
+  pch=c(14,7),
+  lty=1,
+  
+)
+
+lines(x,y2,
+      type="b",                #lint type(p:point,l:line,b:both)
+      col="blue",            #line colour
+      cex=1.5,                #point width
+      pch=7,                 #shape of point(1 to 19)
+      lwd=4,                 #line width
+      lty=1,                  #line type(1:solid,2:dash,3:dotted)
+      xlim=c(0,7),
+      ylim=c(0,100)
+      
+)
+lines(x,y3,
+      type="b",                #lint type(p:point,l:line,b:both)
+      col="green",            #line colour
+      cex=1.5,                #point width
+      pch=7,                 #shape of point(1 to 19)
+      lwd=4,                 #line width
+      lty=1,                  #line type(1:solid,2:dash,3:dotted)
+      xlim=c(0,7),
+      ylim=c(0,100)
+)
+--------------------------------------------------------------------------------
+phones<-c("realme","samsung","oppo","apple")            #bar chart
+sales<-c(120,150,90,200)
+bp<-barplot(sales,
+        names.arg=phones,
+        main="weekly phone sales report",
+        xlab="phone brands",
+        ylab="no of unit sold",
+        col=c("pink","orange","purple","black"),
+        width=7,
+        space=0.1,ylim=c(0,250))
+text(
+  x=bp,
+  y=sales,
+  labels=sales,
+  pos=3
+  
+)
+--------------------------------------------------------------------------------
+week<-c("week1","week2","week3")                             #grouping
+collection<-data.frame(
+  Avatar=c(900,800,700),
+  Dude=c(600,700,900),
+  Madhrasi=c(700,400,700)
+ 
+)
+--------------------------------------------------------------------------------
+rownames(collection)<-week
+
+collection_t<-t(as.matrix(collection))
+
+barplot(
+  collection_t,
+  beside=TRUE,
+  col=c("red","yellow","red"),
+  main="Thamilaga vetri kalagam",
+  xlab="week",
+  ylab="no of tickets sold",
+  ylim=c(0,1000)
+)
+grid()
+
+--------------------------------------------------------------------------------
+series<-c("stranger things","alice in borderland","wednesday","dark")   #bar chart
+mins<-c(9838,7393,8233,6321)
+bp<-barplot(mins,
+            names.arg=series,
+            main="webseries data streaming",
+            xlab="series",
+            ylab="streaming in mins",
+            col=c("pink","orange","purple","black"),
+            width=3,
+            space=0.1,ylim=c(0,10000))
+text(
+  x=bp,
+  y=sales,
+  labels=sales,
+  pos=3)
+  
+legend(
+  "topright",
+  legend=c("ST","AB","WD","DA"),
+  col=c("red","blue","green"),
+  pch=c(14,7),
+  lty=1,
+  
+)
+--------------------------------------------------------------------------------
+x<-c(1,2,3,4,5)
+y1<-c(99,100,97,99,95)
+y2<-c(30,50,60,80,99)
+y3<-c(77,88,99,77,66)
+plot(x,y1,
+     main="exam result",
+     xlab="names",
+     ylab="marks",
+     type="b",                #lint type(p:point,l:line,b:both)
+     col="red",            #line colour
+     cex=1.5,                #point width
+     pch=7,                 #shape of point(1 to 19)
+     lwd=4,                 #line width
+     lty=2,                  #line type(1:solid,2:dash,3:dotted)
+     xlim=c(0,10),
+     ylim=c(0,100)
+)
+grid()
+legend(
+  "topleft",
+  legend=c("x value","y value","z value"),
+  col=c("red","blue","green"),
+  pch=c(14,7),
+  lty=1,
+  
+)
+
+lines(x,y2,
+      type="b",                #lint type(p:point,l:line,b:both)
+      col="blue",            #line colour
+      cex=1.5,                #point width
+      pch=7,                 #shape of point(1 to 19)
+      lwd=4,                 #line width
+      lty=1,                  #line type(1:solid,2:dash,3:dotted)
+      xlim=c(0,10),
+      ylim=c(0,100)
+      
+)
+lines(x,y3,
+      type="b",                #lint type(p:point,l:line,b:both)
+      col="green",            #line colour
+      cex=1.5,                #point width
+      pch=7,                 #shape of point(1 to 19)
+      lwd=4,                 #line width
+      lty=1,                  #line type(1:solid,2:dash,3:dotted
+      xlim=c(0,10),
+      ylim=c(0,100)
+)
+--------------------------------------------------------------------------------
+marks<-c(45,55,65,60,62,70,72,75,80,85,90)               #histogram
+hist(marks,
+     main="Count wise mark",
+     xlab="marks",
+     ylab="count",
+     col="yellow",
+     border="black",
+     freq=FALSE)
+lines(density(marks),
+      col="red",
+      lwd=2)
+--------------------------------------------------------------------------------
+
+marks<-c(45,55,65,60,62,70,72,75,80,85,90)               #histogram 2 colours
+hist(marks,
+     col=rgb(1,0,0,0.5),
+     xlim=c(40,100))
+hist(c(50,60,65,70,78,84,97),
+     col=rgb(0,0,1,0.5))
+hist(c(45,55,66,77,88),
+     col=rgb(0,1,0,0.5),
+     add=TRUE)
+--------------------------------------------------------------------------------
+#histogram(multi value)
+agan<-c(98,99,95,94,80)
+kural<-c(85,97,93,100,79)
+paari<-c(55,43,25,79,60)
+hist(agan,
+     main="count wise mark",
+     xlab="marks",
+     ylab="count",
+     col=rgb(1,0,0,0.5),
+     xlim=c(80,100))
+hist(kural,
+     col=rgb(0,1,0,0.5),
+     add=TRUE)
+hist(paari,
+     col=rgb(0,0,1,0.5),
+     add=TRUE)
+legend(
+  "topleft",
+  legend=c("agan","kural","paari"),
+  fill=c(rgb(1,0,0,0.5)),
+         c(rgb(0,1,0,0.5)),
+        c(rgb(0,0,1,0.5))
+         )
+
+--------------------------------------------------------------------------------
+population<-c(40,25,20,15)                           #pie chart
+country<-c("china","india","russia","UAE")
+percent<-round(population/sum(population)*100)      #print percentage in name
+labels<-paste(country,percent,"%")
+pie(population,
+    labels=labels,
+    main="country wise population",
+    clockwise=TRUE,                        #rotation
+    init.angle=60,                       #rotation in angle
+    radius=1,
+    col=c("red","blue","grey","pink"))
+--------------------------------------------------------------------------------
+food_data<-data.frame(
+  name=c("briyani","noodles","chicken rice","parotta"),
+  likes=c(96,95,90,92)
+)
+pie(
+  food_data$likes,
+  label=food_data$name,
+  col=rainbow(4)
+)
+
+---------------------------------------------------------------------------------
+x<-c(25,15,10,10,15,25)                           #pie chart
+movie<-c("Sci-Fi","Thriller","Horrer","Comedy","Fantasy","Action")
+percent<-round(x/sum(x)*100)      #print percentage in name
+labels<-paste(movie,percent,"%")
+pie(x,
+    labels=labels,
+    main="Movie Genre Preference",
+    clockwise=TRUE,                        #rotation                       #rotation in angle
+    radius=1,
+    col=c("blue","black","red","yellow","purple","orange"))
+--------------------------------------------------------------------------------
+
+population<-c(50,30,15,5)                           #pie chart
+country<-c("5 Star","4 Star","3 Star","2 Star")
+percent<-round(population/sum(population)*100)      #print percentage in name
+labels<-paste(country,percent,"%")
+pie(population,
+    labels=labels,
+    main="Avatar Movie Rating Analysis",
+    clockwise=TRUE,                        #rotation
+    init.angle=90,                       #rotation in angle
+    radius=1,
+    col=c("gold","lightgreen","darkgreen","skyblue"))
+
+----------------------------------------------------------------------------------
+
+ads<-c(10,20,30,40,50)                           #regresion
+sales<-c(200,350,500,620,700)
+data<-data.frame(ads,sales)
+model<-lm(sales~ads,data=data)                  #use lm for regression (linear model)                  
+model
+summary(model)
+plot(ads,sales,
+     pch=6,
+     col="darkgreen",
+     main="ads vs sales",
+     xlab="ads in thousands",
+     ylab="phone sales",
+     )
+abline(model,col="skyblue",lwd=6)
+predict(model,data.frame(ads=35))
+
+--------------------------------------------------------------------------------
+netflix<-c(1,2,3,4,5,6,7)                           #regresion
+snacks<-c(1,2,3,4,5,6,7)
+data<-data.frame(netflix,snacks)
+model<-lm(snacks~netflix,data=data)                  #use lm for regression (linear model)                  
+model
+summary(model)
+plot(netflix,snacks,
+     pch=6,
+     col="darkgreen",
+     main="netflix watch time vs snacks eaten",
+     xlab="netflix watch time",
+     ylab="snacks eatten"
+)
+abline(model,col="skyblue",lwd=6)
+predict(model,data.frame(netflix=10))
+---------------------------------------------------------------------------------
+
+ads<-c(10,20,30,40,50)               #multiple regression
+discount<-c(2,4,6,8,10)
+visits<-c(100,150,200,260,300)
+sales<-c(200,350,500,20,700)
+data<-data.frame(ads,sales,discount,visits)
+data
+m_model<-lm(sales~ads+discount+visits,data=data)
+summary(m_model)
+
+--------------------------------------------------------------------------------
+ads<-c(5,10,20,30,40,50)           # #non linear regression(polynomial regression)
+summary(model_poly)
+sales<-c(120,220,380,520,610,650)
+model_poly<-lm(sales~poly(ads,2),data=data.frame(ads,sales))     
+plot(ads,sales,
+     pch=16,
+     col="darkgreen",
+     main="phone sales by ads",
+     xlab="ads",
+     ylab="phones sold")
+curve(predict(model_poly,data.frame(ads=x)),
+      add=TRUE,
+      col="darkblue",
+      lwd=2)
+---------------------------------------------------------------------------------
+ads<-c(5,10,20,30,40,50)              #non linear regression(log regression)
+sales<-c(120,220,380,520,610,650)
+model_log<-lm(sales~log(ads))      
+summary(model_log)
+plot(ads,sales,
+     pch=16,
+     col="darkgreen",
+     main="phone sales by ads",
+     xlab="ads",
+     ylab="phones sold")
+curve(predict(model_log,data.frame(ads=x)),
+      add=TRUE,
+      col="darkblue",
+      lwd=2)
+---------------------------------------------------------------------------------
+ads<-c(10,20,30,40,50)               #logistic regression
+sales<-c(200,350,500,620,700)
+high_sales<-ifelse(sales>500,1,0)
+data<-data.frame(ads,sales,high_sales)
+model_logistic<-glm (high_sales~ads,
+                     data=data,
+                     family=binomial())                      #generalized linear moxdel
+ifelse(predict(model_logistic,
+       data.frame(ads=35),
+       type="response")>0.5,"Yes","NO")
+plot(ads,high_sales,
+     pch=16,
+     col="purple",
+     xlab="ads",
+     ylab="high sales",
+     main="logistic regression curve")
+curve(predict(model_logistic,
+              data.frame(ads=x),
+              type="response"),
+      add=TRUE,
+      col="gold",
+      lwd=2
+)
+
+--------------------------------------------------------------------------------           
+df<-data.frame(
+  name="hema malini",
+  m1=99,
+  m2=95,
+  m3=92,
+  m4=90,
+  m5=80,
+average=round(c(m1+m2+m3+m4+m5)/5))
+m<-c(m1,m2,m3,m4,m5)
+bp<-barplot(name,m,
+     main="mark analysis",
+     xlab="name",
+     ylab="marks",
+     xlim=c(1,10),
+     ylim=c(1,100),
+     col="darkgreen",
+     lwd=5)
+df
+--------------------------------------------------------------------------------
+names<-c("m1","m2","m3","m4","m5")
+tests<-c(1,2,3,4,5)
+df<-data.frame(
+  sindhu=c(99,98,97,99,92)
+)
+average<-(sum(df$sindhu)/5)
+rownames(df)<-name
+as.matrix(df)
+tf<-t(df)
+as.data.frame(tf)
+cf<-data.frame(
+  sindhu=(sum(df$sindhu)/5)
+)
+rownames(cf)<-"average"
+cg<-rbind(df,cf)
+cg
+cs<-as.matrix(cg)
+ts<-t(cs)
+plot(tests,df$sindhu,type="b",col="darkgreen",xlab="tests",ylab="marks",main="mark analysis")
+
+
+phone_sales<-data.frame(
+  quarter=c("Q1","Q2","Q3","Q4","Q1","Q2","Q3","Q4")
+)
+
+--------------------------------------------------------------------------------
+phone_sales <- data.frame(
+  Quarter = c("Q1","Q2","Q3","Q4","Q1","Q2","Q3","Q4"),
+  Brand = c("Alpha","Alpha","Alpha","Alpha","Nova","Nova","Nova","Nova"),
+  Ads_Spend = c(20,25,30,35,15,18,22,28),
+  Units_Sold = c(400,480,550,650,300,360,420,520)
+)
+print(phone_sales)
+nrow(phone_sales)
+ncol(phone_sales)
+--------------------------------------------------------------------------------
+  phone_sales <- data.frame(
+    Quarter = c("Q1","Q2","Q3","Q4","Q1","Q2","Q3","Q4"),
+    Brand = c("Alpha","Alpha","Alpha","Alpha","Nova","Nova","Nova","Nova"),
+    Ads_Spend = c(20,25,30,35,15,18,22,28),
+    Units_Sold = c(400,480,550,650,300,360,420,520)
+  )
+barplot(phone_sales$Units_Sold,
+        main = "Units Sold Bar Plot",
+        xlab = "Observations",
+        ylab = "Units Sold",
+        col = "skyblue")
+--------------------------------------------------------------------------------
+  phone_sales <- data.frame(
+    Quarter = c("Q1","Q2","Q3","Q4","Q1","Q2","Q3","Q4"),
+    Brand = c("Alpha","Alpha","Alpha","Alpha","Nova","Nova","Nova","Nova"),
+    Ads_Spend = c(20,25,30,35,15,18,22,28),
+    Units_Sold = c(400,480,550,650,300,360,420,520)
+  )
+plot(phone_sales$Ads_Spend, phone_sales$Units_Sold,
+     main = "Ads Spend vs Units Sold",
+     xlab = "Ads Spend",
+     ylab = "Units Sold",
+     pch = 19,
+     col = "blue")
+--------------------------------------------------------------------------------
+  phone_sales <- data.frame(
+    Quarter = c("Q1","Q2","Q3","Q4","Q1","Q2","Q3","Q4"),
+    Brand = c("Alpha","Alpha","Alpha","Alpha","Nova","Nova","Nova","Nova"),
+    Ads_Spend = c(20,25,30,35,15,18,22,28),
+    Units_Sold = c(400,480,550,650,300,360,420,520)
+  )
+plot(phone_sales$Units_Sold,
+     type = "o",
+     main = "Units Sold Across Quarters",
+     xlab = "Quarter Order",
+     ylab = "Units Sold",
+     col = "darkgreen",
+     lwd=5)
+--------------------------------------------------------------------------------
+  phone_sales <- data.frame(
+    Quarter = c("Q1","Q2","Q3","Q4","Q1","Q2","Q3","Q4"),
+    Brand = c("Alpha","Alpha","Alpha","Alpha","Nova","Nova","Nova","Nova"),
+    Ads_Spend = c(20,25,30,35,15,18,22,28),
+    Units_Sold = c(400,480,550,650,300,360,420,520)
+  )
+hist(phone_sales$Units_Sold,
+     main = "Histogram of Units Sold",
+     xlab = "Units Sold",
+     col = "orange",
+     breaks = 5)
+--------------------------------------------------------------------------------
+  phone_sales <- data.frame(
+    Quarter = c("Q1","Q2","Q3","Q4","Q1","Q2","Q3","Q4"),
+    Brand = c("Alpha","Alpha","Alpha","Alpha","Nova","Nova","Nova","Nova"),
+    Ads_Spend = c(20,25,30,35,15,18,22,28),
+    Units_Sold = c(400,480,550,650,300,360,420,520)
+  )  
+model <- lm(Units_Sold ~ Ads_Spend, data = phone_sales)
+summary(model)
+--------------------------------------------------------------------------------
+#plotting
+    study<-data.frame(
+    Student=paste("S",1:10,sep=" "),
+    Study_Hours=c(1,2,2.5,3,4,5,6,6.5,7,8),
+    Marks=c(35,40,45,50,60,68,75,78,85,92))
+plot(study$Study_Hours,study$Marks,
+     type="b",
+     main="Study hours vs Marks",
+     xlab="Study_Hours",
+     ylab="Marks",
+     lwd=4,
+     pch=3,
+     col="darkgreen")
+grid()
+--------------------------------------------------------------------------------    
+ #lineplot for study and marks
+   study<-data.frame(
+    Student=paste("S",1:10,sep=" "),
+    Study_Hours=c(1,2,2.5,3,4,5,6,6.5,7,8),
+    Marks=c(35,40,45,50,60,68,75,78,85,92))    
+plot(study$Marks,
+     type="l",
+     main="Mark progression",
+     xlab="Study",
+     ylab="Marks",
+     lwd=4,
+     pch=3,
+     col=c("lightgreen"))
+grid()  
+--------------------------------------------------------------------------------    
+ #barplot for study vs marks
+   study<-data.frame(
+    Student=paste("S",1:10,sep=" "),
+    Study_Hours=c(1,2,2.5,3,4,5,6,6.5,7,8),
+    Marks=c(35,40,45,50,60,68,75,78,85,92))    
+barplot(study$Marks,
+     type="l",
+     main="Mark progression",
+     xlab="Study",
+     ylab="Marks",
+     lwd=4,
+     pch=3,
+     col=c("darkblue"))
+grid()     
+--------------------------------------------------------------------------------
+#for average of marks
+    study<-data.frame(
+    Student=paste("S",1:10,sep=" "),
+    Study_Hours=c(1,2,2.5,3,4,5,6,6.5,7,8),
+    Marks=c(35,40,45,50,60,68,75,78,85,92))   
+a<-mean(study$Marks)
+a    
+--------------------------------------------------------------------------------    
+#histogram for study vs marks
+    study<-data.frame(
+    Student=paste("S",1:10,sep=" "),
+    Study_Hours=c(1,2,2.5,3,4,5,6,6.5,7,8),
+    Marks=c(35,40,45,50,60,68,75,78,85,92))
+hist(study$Marks,
+     xlab="study",
+     main="Marks",
+     ylab="marks",
+     col="hotpink")
+ grid()   
+--------------------------------------------------------------------------------    
+#datasets
+        airquality 
+data()    
+head(airquality,10) 
+tail(airquality)
+a<-airquality
+plot(a)
+plot(airquality$month) 
+-------------------------------------------------------------------------------- 
+a<-datasets::AirPassengers
+hist(a,
+     col="darkblue",
+     xlabel="months",
+     ylabel="years",
+     main="passengers")
+--------------------------------------------------------------------------------
